@@ -1,0 +1,471 @@
+.creative-companion {
+  --companion-tilt: 0deg;
+  --head-tilt: 0deg;
+  --body-shift: 0px;
+  --eye-x: 0px;
+  --eye-y: 0px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  width: 98px;
+  height: 124px;
+  pointer-events: none;
+  will-change: transform;
+  opacity: 1;
+}
+
+.companion-pending {
+  opacity: 0;
+}
+
+.companion-character {
+  width: 100%;
+  height: 100%;
+  transform: rotate(var(--companion-tilt));
+  transform-origin: 50% 90%;
+  animation: companionBreathe 3.8s ease-in-out infinite;
+  transition: transform 120ms linear;
+}
+
+.companion-character svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.companion-body-rig {
+  transform: translateY(var(--body-shift));
+  transform-origin: 48px 92px;
+  transition: transform 120ms linear;
+}
+
+.companion-head-rig {
+  transform: rotate(var(--head-tilt));
+  transform-origin: 48px 64px;
+  transition: transform 120ms linear;
+}
+
+.companion-character path,
+.companion-character circle,
+.companion-character ellipse {
+  vector-effect: non-scaling-stroke;
+}
+
+.companion-shadow ellipse {
+  fill: rgba(20, 18, 16, 0.13);
+}
+
+.companion-leg path {
+  fill: none;
+  stroke: #141210;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.companion-leg .companion-shoe {
+  fill: #24201d;
+  stroke-width: 1.35;
+}
+
+.companion-leg {
+  transform-box: fill-box;
+  transform-origin: top center;
+}
+
+.companion-smock {
+  fill: #f0e5da;
+  stroke: #141210;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+}
+
+.companion-pocket {
+  fill: none;
+  stroke: #c85a3f;
+  stroke-width: 1.3;
+}
+
+.companion-scarf {
+  fill: #c85a3f;
+  stroke: #141210;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+.companion-collar,
+.companion-waist,
+.companion-pleats {
+  fill: none;
+  stroke: #c85a3f;
+  stroke-width: 1.05;
+  stroke-linecap: round;
+}
+
+.companion-waist {
+  stroke-width: 1.4;
+}
+
+.companion-pleats {
+  stroke: rgba(20, 18, 16, 0.36);
+  stroke-width: 0.85;
+}
+
+.companion-face {
+  fill: #f7eee5;
+  stroke: #141210;
+  stroke-width: 1.7;
+}
+
+.companion-ear {
+  fill: #f7eee5;
+  stroke: #141210;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.companion-hair {
+  fill: #24201d;
+  stroke: #141210;
+  stroke-width: 1.35;
+  stroke-linejoin: round;
+}
+
+.companion-hair-back,
+.companion-ponytail > path {
+  fill: #24201d;
+  stroke: #141210;
+  stroke-width: 1.45;
+  stroke-linejoin: round;
+}
+
+.companion-ponytail {
+  transform-origin: 68px 27px;
+  animation: ponytailSway 2.8s ease-in-out infinite;
+}
+
+.companion-hair-bow path,
+.companion-hair-bow circle {
+  fill: #c85a3f;
+  stroke: #141210;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.companion-beret {
+  fill: #c85a3f;
+  stroke: #141210;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 49px 18px;
+  animation: beretTip 5.5s ease-in-out infinite;
+}
+
+.companion-eye {
+  transform: translate(var(--eye-x), var(--eye-y));
+  transform-origin: center;
+}
+
+.companion-eye path {
+  fill: none;
+  stroke: #141210;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  animation: companionBlink 5.2s infinite;
+  transform-origin: center;
+}
+
+.companion-eye circle {
+  fill: #141210;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 180ms ease;
+}
+
+.companion-brows path {
+  fill: none;
+  stroke: #141210;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.companion-lashes path {
+  fill: none;
+  stroke: #141210;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+}
+
+.companion-blush {
+  fill: #c85a3f;
+  opacity: 0.22;
+}
+
+.companion-nose,
+.companion-mouth,
+.companion-cheek {
+  fill: none;
+  stroke: #141210;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.companion-cheek {
+  stroke: #c85a3f;
+  opacity: 0.55;
+}
+
+.companion-arm path {
+  fill: none;
+  stroke: #141210;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.companion-pencil {
+  stroke: #c85a3f !important;
+  stroke-width: 3.2 !important;
+  transform-origin: 75px 91px;
+}
+
+.companion-pencil-tip {
+  fill: #141210 !important;
+  stroke: none !important;
+}
+
+.companion-sparkles {
+  color: #c85a3f;
+  opacity: 0;
+  transform-origin: 82px 51px;
+}
+
+.companion-sparkles path,
+.companion-sparkles circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+.companion-bubble {
+  position: absolute;
+  right: 75px;
+  top: -16px;
+  width: max-content;
+  max-width: 142px;
+  padding: 10px 13px;
+  color: #141210;
+  background: #fffaf4;
+  border: 1px solid rgba(20, 18, 16, 0.22);
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1;
+  box-shadow: 3px 4px 0 rgba(200, 90, 63, 0.14);
+  transform-origin: bottom right;
+  animation: bubblePop 1.65s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.companion-bubble::after {
+  content: '';
+  position: absolute;
+  right: -7px;
+  bottom: 8px;
+  width: 12px;
+  height: 12px;
+  background: #fffaf4;
+  border-top: 1px solid rgba(20, 18, 16, 0.22);
+  border-right: 1px solid rgba(20, 18, 16, 0.22);
+  transform: rotate(45deg);
+}
+
+.creative-companion[data-bubble-side='right'] .companion-bubble {
+  right: auto;
+  left: 74px;
+  transform-origin: bottom left;
+}
+
+.creative-companion[data-bubble-side='right'] .companion-bubble::after {
+  right: auto;
+  left: -7px;
+  border: 0;
+  border-bottom: 1px solid rgba(20, 18, 16, 0.22);
+  border-left: 1px solid rgba(20, 18, 16, 0.22);
+}
+
+.companion-character.is-reacting {
+  animation: companionExcited 0.72s cubic-bezier(.2,.9,.2,1), companionBreathe 3.8s 0.72s ease-in-out infinite;
+}
+
+.companion-character.is-reacting .companion-arm-right {
+  animation: companionPoint 0.72s ease both;
+  transform-origin: 63px 75px;
+}
+
+.companion-character.is-reacting .companion-sparkles {
+  animation: sparklePop 0.82s ease both;
+}
+
+.companion-character.is-reacting .companion-brows {
+  animation: companionBrows 0.72s ease both;
+  transform-origin: 48px 36px;
+}
+
+.companion-character.is-reacting .companion-eye circle {
+  transform: scale(1.3);
+}
+
+.creative-companion[data-moving='true'] .companion-character {
+  animation: companionTravel 0.48s ease-in-out infinite;
+}
+
+.creative-companion[data-moving='true'] .companion-leg-left {
+  animation: walkLeft 0.48s ease-in-out infinite;
+}
+
+.creative-companion[data-moving='true'] .companion-leg-right {
+  animation: walkRight 0.48s ease-in-out infinite;
+}
+
+.creative-companion[data-moving='true'] .companion-shadow {
+  animation: travelShadow 0.48s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.creative-companion[data-moving='true'] .companion-character.is-reacting {
+  animation:
+    companionExcited 0.72s cubic-bezier(.2,.9,.2,1),
+    companionBreathe 3.8s 0.72s ease-in-out infinite;
+}
+
+@keyframes companionBreathe {
+  0%, 100% { transform: translateY(0) rotate(var(--companion-tilt)); }
+  50% { transform: translateY(-3px) rotate(var(--companion-tilt)); }
+}
+
+@keyframes companionTravel {
+  0%, 100% { transform: translateY(0) rotate(var(--companion-tilt)); }
+  50% { transform: translateY(-4px) rotate(var(--companion-tilt)); }
+}
+
+@keyframes walkLeft {
+  0%, 100% { transform: rotate(11deg) translateY(-1px); }
+  50% { transform: rotate(-13deg) translateY(1px); }
+}
+
+@keyframes walkRight {
+  0%, 100% { transform: rotate(-13deg) translateY(1px); }
+  50% { transform: rotate(11deg) translateY(-1px); }
+}
+
+@keyframes travelShadow {
+  0%, 100% { opacity: 0.8; transform: scaleX(1); }
+  50% { opacity: 0.5; transform: scaleX(0.78); }
+}
+
+@keyframes companionBlink {
+  0%, 43%, 47%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(0.08); }
+}
+
+@keyframes beretTip {
+  0%, 88%, 100% { transform: rotate(0); }
+  93% { transform: rotate(-5deg); }
+  96% { transform: rotate(3deg); }
+}
+
+@keyframes ponytailSway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(7deg); }
+}
+
+@keyframes companionExcited {
+  0%, 100% { transform: translateY(0) rotate(var(--companion-tilt)); }
+  34% { transform: translateY(-13px) rotate(-7deg); }
+  62% { transform: translateY(-4px) rotate(5deg); }
+}
+
+@keyframes companionPoint {
+  35% { transform: rotate(-16deg); }
+  65% { transform: rotate(6deg); }
+}
+
+@keyframes companionBrows {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  35%, 65% { transform: translateY(-2px) rotate(-3deg); }
+}
+
+@keyframes sparklePop {
+  0% { opacity: 0; transform: scale(0.3) rotate(-20deg); }
+  35%, 72% { opacity: 1; transform: scale(1.08) rotate(5deg); }
+  100% { opacity: 0; transform: scale(0.7) rotate(18deg); }
+}
+
+@keyframes bubblePop {
+  0% { opacity: 0; transform: translateY(8px) scale(0.72); }
+  18% { opacity: 1; transform: translateY(-3px) scale(1.06); }
+  30%, 78% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-5px) scale(0.9); }
+}
+
+.companion-static {
+  top: auto;
+  left: auto;
+  right: 14px;
+  bottom: 12px;
+  width: 78px;
+  height: 99px;
+  transform: none !important;
+}
+
+@media (max-width: 700px) {
+  .companion-static {
+    right: -18px;
+    bottom: -10px;
+    width: 54px;
+    height: 69px;
+    opacity: 0.62;
+  }
+
+  .companion-static:has(.companion-bubble) {
+    opacity: 1;
+  }
+
+  .companion-bubble {
+    right: 62px;
+    top: -24px;
+    font-size: 13px;
+  }
+
+  .creative-companion[data-bubble-side='right'] .companion-bubble {
+    left: auto;
+    right: 62px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .companion-character,
+  .companion-beret,
+  .companion-ponytail,
+  .companion-eye path,
+  .companion-leg,
+  .companion-head-rig,
+  .companion-body-rig,
+  .companion-character.is-reacting,
+  .companion-character.is-reacting .companion-arm-right,
+  .companion-character.is-reacting .companion-sparkles {
+    animation: none;
+  }
+
+  .companion-bubble {
+    animation: bubbleReduced 1.65s ease both;
+  }
+}
+
+@keyframes bubbleReduced {
+  0%, 100% { opacity: 0; }
+  10%, 82% { opacity: 1; }
+}

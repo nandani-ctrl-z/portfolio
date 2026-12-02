@@ -1,0 +1,10 @@
+{
+  "description": "This design system streamlines the creation of modern, user-friendly portfolios for UI/UX designers and frontend developers, enhancing their professional presentation.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

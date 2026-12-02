@@ -1,0 +1,420 @@
+.beyond-design {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(520px, 1.14fr);
+  gap: clamp(56px, 8vw, 126px);
+  align-items: center;
+  min-height: 760px;
+  padding: 130px 0;
+  border-top: 1px solid #d5cec5;
+  border-bottom: 1px solid #d5cec5;
+  color: #141210;
+}
+
+.beyond-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.beyond-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #c85a3f;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.beyond-eyebrow i {
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+.beyond-copy h2 {
+  margin: 30px 0 34px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(52px, 6.5vw, 92px);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 0.94;
+  text-transform: uppercase;
+}
+
+.beyond-copy h2 em {
+  color: #c85a3f;
+  font-weight: 300;
+  text-transform: none;
+}
+
+.beyond-copy-rule {
+  width: min(100%, 470px);
+  height: 1px;
+  background: #bfb4aa;
+}
+
+.beyond-copy > p {
+  max-width: 500px;
+  margin: 28px 0 0;
+  color: #6e6761;
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.beyond-sequence {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 40px;
+  color: #81766b;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.beyond-sequence i {
+  width: 20px;
+  height: 1px;
+  background: #c85a3f;
+}
+
+.beyond-experience {
+  position: relative;
+  max-width: 510px;
+  margin-top: 48px;
+  padding: 24px 0 0;
+  border-top: 1px solid #bfb4aa;
+}
+
+.beyond-experience::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 74px;
+  height: 2px;
+  background: #c85a3f;
+}
+
+.beyond-experience-heading {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.beyond-experience-heading > strong {
+  color: #141210;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(58px, 6vw, 82px);
+  font-weight: 300;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+}
+
+.beyond-experience-heading > div {
+  padding-left: 18px;
+  border-left: 1px solid #d5cec5;
+}
+
+.beyond-experience-heading span {
+  display: block;
+  margin-bottom: 5px;
+  color: #c85a3f;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.beyond-experience-heading h3 {
+  margin: 0;
+  color: #141210;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.beyond-experience > p {
+  max-width: 460px;
+  margin: 20px 0 0;
+  color: #81766b;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.beyond-illustration {
+  position: relative;
+  min-width: 0;
+  padding: 42px 0 16px;
+}
+
+.beyond-figure-label {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: #948981;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.16em;
+}
+
+.beyond-illustration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.paper-fill {
+  fill: #f8f3ec;
+}
+
+.sketch-line,
+.annotation-line {
+  fill: none;
+  stroke: #141210;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.sketch-line.light {
+  stroke: #b9aea4;
+  stroke-width: 1;
+}
+
+.design-sheet circle,
+.browser-sheet circle,
+.responsive-phone circle {
+  fill: #c85a3f;
+}
+
+.mono-label,
+.journey-labels text {
+  fill: #c85a3f;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+.ui-title,
+.browser-title,
+.phone-title {
+  fill: none;
+  stroke: #141210;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.ui-copy,
+.browser-copy {
+  fill: none;
+  stroke: #81766b;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.ui-button,
+.browser-button {
+  fill: #c85a3f;
+  stroke: #141210;
+  stroke-width: 1;
+}
+
+.ui-image,
+.browser-image,
+.phone-image {
+  fill: #e6d8ca;
+  stroke: #141210;
+  stroke-width: 1.1;
+}
+
+.ui-image-detail,
+.browser-image-detail {
+  fill: none;
+  stroke: #c85a3f;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.hand-note {
+  fill: #81766b;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 11px;
+  font-style: italic;
+}
+
+.flow-line {
+  fill: none;
+  stroke: #c85a3f;
+  stroke-width: 1.4;
+  stroke-dasharray: 4 6;
+  stroke-linecap: round;
+  animation: beyondFlow 5s linear infinite;
+}
+
+.flow-line.secondary {
+  animation-delay: -2.5s;
+}
+
+.code-note path {
+  fill: #141210;
+  stroke: #c85a3f;
+  stroke-width: 1.1;
+}
+
+.code-text {
+  fill: #f4efe8;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+}
+
+.code-text.accent {
+  fill: #e68770;
+}
+
+.pencil-mark {
+  fill: #c85a3f;
+  stroke: #141210;
+  stroke-width: 0.9;
+}
+
+.journey-labels path {
+  fill: none;
+  stroke: #b9aea4;
+  stroke-width: 1;
+}
+
+.beyond-orbit {
+  fill: none;
+  stroke: rgba(200, 90, 63, 0.22);
+  stroke-width: 1;
+  stroke-dasharray: 3 7;
+}
+
+.beyond-spark {
+  fill: #c85a3f;
+  transform-origin: 721px 265px;
+  animation: beyondSpark 3.2s ease-in-out infinite;
+}
+
+.design-sheet {
+  transform-origin: 160px 220px;
+  animation: designSheetFloat 5.4s ease-in-out infinite;
+}
+
+.browser-sheet,
+.responsive-phone {
+  transform-origin: center;
+  animation: browserSheetFloat 5.8s 0.4s ease-in-out infinite;
+}
+
+@keyframes beyondFlow {
+  to { stroke-dashoffset: -30; }
+}
+
+@keyframes beyondSpark {
+  50% { opacity: 0.45; transform: scale(0.82) rotate(12deg); }
+}
+
+@keyframes designSheetFloat {
+  50% { transform: translateY(-5px) rotate(-0.6deg); }
+}
+
+@keyframes browserSheetFloat {
+  50% { transform: translateY(4px) rotate(0.35deg); }
+}
+
+@media (max-width: 1080px) {
+  .beyond-design {
+    grid-template-columns: minmax(0, 0.82fr) minmax(440px, 1.18fr);
+    gap: 44px;
+    min-height: 680px;
+    padding: 100px 0;
+  }
+
+  .beyond-copy h2 {
+    font-size: clamp(46px, 6vw, 68px);
+  }
+}
+
+@media (max-width: 820px) {
+  .beyond-design {
+    grid-template-columns: 1fr;
+    gap: 70px;
+    padding: 100px 0 88px;
+  }
+
+  .beyond-copy h2 {
+    max-width: 680px;
+    font-size: clamp(48px, 10vw, 76px);
+  }
+
+  .beyond-illustration {
+    width: min(100%, 720px);
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .beyond-design {
+    gap: 46px;
+    padding: 78px 0 68px;
+  }
+
+  .beyond-copy h2 {
+    margin-top: 24px;
+    font-size: clamp(40px, 12vw, 58px);
+    line-height: 0.98;
+  }
+
+  .beyond-copy > p {
+    font-size: 14px;
+  }
+
+  .beyond-sequence {
+    gap: 7px;
+    font-size: 7px;
+  }
+
+  .beyond-sequence i {
+    width: 12px;
+  }
+
+  .beyond-experience {
+    margin-top: 38px;
+  }
+
+  .beyond-experience-heading {
+    gap: 13px;
+  }
+
+  .beyond-experience-heading > div {
+    padding-left: 13px;
+  }
+
+  .beyond-experience-heading h3 {
+    font-size: 17px;
+  }
+
+  .beyond-figure-label {
+    left: 0;
+    right: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-line,
+  .beyond-spark,
+  .design-sheet,
+  .browser-sheet,
+  .responsive-phone {
+    animation: none;
+  }
+}
