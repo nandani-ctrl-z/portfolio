@@ -43,7 +43,7 @@ export default function DeveloperPage() {
         {/* RIGHT — TEXT */}
         <div
           className="portfolio-subpage-copy developer-copy"
-          style={{
+          style={{  
             width: 'min(100%, 680px)',
             justifySelf: 'end',
           }}
