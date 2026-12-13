@@ -884,9 +884,14 @@ function SecondaryCard({
         background: SURFACE,
       }}>
        <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-  <img
-    src={p.img}
-    alt={p.name}
+ <img
+  src={
+    p.img.startsWith('/') && !p.img.startsWith(import.meta.env.BASE_URL)
+      ? import.meta.env.BASE_URL + p.img.slice(1)
+      : p.img
+  }
+  alt={p.name}
+  // style waisa hi rehne do
     style={{
       position: 'absolute',
       inset: 0,
