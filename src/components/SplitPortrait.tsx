@@ -16,12 +16,12 @@ export default function SplitPortrait({ split }: SplitPortraitProps) {
  className="split-portrait"
  style={{
   position: 'relative',
-  width: '125%',
+  width: '100%',
   maxWidth: 'none',
   aspectRatio: '407 / 613',
   margin: '0',
   left: '50%',
-  transform: 'translate(-50%, 35px)',
+  transform: 'translate(-35%, 10px)',
   filter: 'drop-shadow(0 22px 28px rgba(42, 31, 23, 0.14))',
 }}
 >

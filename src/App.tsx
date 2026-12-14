@@ -1,5 +1,5 @@
 import { flushSync } from 'react-dom'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import SplitPortrait from '@/components/SplitPortrait'
 import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom'
 import UIUXPage from './pages/UIUXpage'
@@ -140,185 +140,90 @@ hoverImg: noirHover,
 // ─── HEADER ───────────────────────────────────────────────────────────────────
 function Header() {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const navigate = useNavigate()
+  const resume = `${import.meta.env.BASE_URL}resume.pdf`
+  const rust = '#A8432A'
+  const cream = '#FFFAF4'
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  const go = (id?: string) => {
+    setOpen(false)
+    navigate('/')
+    setTimeout(() => {
+      if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+      else window.scrollTo({ top: 0, behavior: 'smooth' })
+    }, 100)
+  }
+
+  const link = {
+    background: 'none', border: 'none', cursor: 'pointer', minHeight: 44,
+    padding: '0 16px', fontFamily: sans, fontSize: 15, color: cream,
+  }
+  const button = {
+    background: INK, color: BG, borderRadius: 999, padding: '13px 22px',
+    fontFamily: sans, fontSize: 14, textDecoration: 'none',
+  }
+  const links = ['Work', 'About', 'Contact'].map(item => (
+    <button key={item} style={link} onClick={() => go(item.toLowerCase())}>
+      {item}
+    </button>
+  ))
+  const resumeLink = (
+    <a href={resume} target="_blank" rel="noreferrer" style={button}>Résumé ↗</a>
+  )
 
   return (
     <header
-      className="site-header"
       style={{
-        position: 'sticky',
-        top: 0,
-        zIndex: 50,
+        position: 'sticky', top: 0, zIndex: 50,
+        // height fixed rakhi hai taaki scroll par page hile nahi
+        height: 96,
+        padding: scrolled ? '14px 20px' : '0px',
+        transition: 'padding 500ms ease',
         viewTransitionName: 'portfolio-header',
-        background: '#E8E0D5',
-        borderBottom: `1px solid ${RULE}`,
       }}
     >
-      <div
-        className="site-header-inner"
-        style={{
-          maxWidth: 1280,
-          margin: '0 auto',
-          padding: '0 40px',
-          height: 70,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-        }}
-      >
-        <a
-          href="#"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 8,
-            textDecoration: 'none',
-          }}
-        >
-          <Cross />
+      <div style={{
+        maxWidth: scrolled ? 1000 : '100%',
+        height: scrolled ? 68 : 80,
+        margin: '0 auto',
+        padding: scrolled ? '0 10px 0 28px' : '0 40px',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        background: rust,
+        borderRadius: scrolled ? 40 : 0,
+        boxShadow: scrolled ? '0 8px 24px rgba(37, 28, 20, 0.12)' : 'none',
+        transition: 'all 500ms cubic-bezier(0.4, 0, 0.2, 1)',
+      }}>
+        <button onClick={() => go()} style={{ ...link, padding: 0, fontFamily: serif, fontSize: 22 }}>
+          Nandani.
+        </button>
 
-          <span
-            style={{
-              fontFamily: serif,
-              fontSize: 15,
-              fontWeight: 400,
-              color: INK,
-              letterSpacing: '-0.025em',
-            }}
-          >
-            Nandani Sharma
-          </span>
-        </a>
-
-        <nav
-          className="site-desktop-nav"
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-          }}
-        >
-          {['Work', 'About', 'Contact'].map((item, i) => (
-            <a
-              key={item}
-              href={`#${item.toLowerCase()}`}
-              style={{
-                fontFamily: sans,
-                fontSize: 13,
-                fontWeight: 500,
-                color: INK2,
-                textDecoration: 'none',
-                padding: '0 20px',
-                borderLeft:
-                  i > 0 ? `1px solid ${RULE}` : 'none',
-                lineHeight: '60px',
-                transition: 'color 120ms',
-              }}
-              onMouseEnter={e =>
-                (e.currentTarget.style.color = INK)
-              }
-              onMouseLeave={e =>
-                (e.currentTarget.style.color = INK2)
-              }
-            >
-              {item}
-            </a>
-          ))}
-
-          <a
-            href="#"
-            style={{
-              marginLeft: 20,
-              fontFamily: mono,
-              fontSize: 10,
-              letterSpacing: '0.14em',
-              textTransform: 'uppercase',
-              color: INK,
-              textDecoration: 'none',
-              border: `1px solid ${RULE}`,
-              padding: '6px 14px',
-              transition: 'border-color 120ms',
-            }}
-            onMouseEnter={e =>
-              (e.currentTarget.style.borderColor = INK)
-            }
-            onMouseLeave={e =>
-              (e.currentTarget.style.borderColor = RULE)
-            }
-          >
-            Résumé ↗
-          </a>
+        <nav className="site-desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          {links}
         </nav>
 
-        <button
-          className="site-menu-button"
-          onClick={() => setOpen(!open)}
-          aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={open}
-          style={{
-            background: 'none',
-            border: 'none',
-            cursor: 'pointer',
-            padding: 4,
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 5,
-            }}
-          >
-            {[20, 12, 20].map((w, i) => (
-              <span
-                key={i}
-                style={{
-                  display: 'block',
-                  width: w,
-                  height: 1.5,
-                  background: INK,
-                  transition: 'all 200ms',
-                  transform: open
-                    ? i === 0
-                      ? 'translateY(6.5px) rotate(45deg)'
-                      : i === 2
-                        ? 'translateY(-6.5px) rotate(-45deg)'
-                        : 'none'
-                    : 'none',
-                  opacity: open && i === 1 ? 0 : 1,
-                }}
-              />
-            ))}
-          </div>
+        <div className="site-desktop-nav">{resumeLink}</div>
+
+        <button className="site-menu-button" onClick={() => setOpen(!open)}
+          aria-label="Menu" aria-expanded={open} style={{ ...link, fontSize: 22 }}>
+          {open ? '×' : '☰'}
         </button>
       </div>
 
       {open && (
-        <div
-          className="hero-main-grid"
-          style={{
-            borderTop: `1px solid ${RULE}`,
-            background: BG,
-          }}
-        >
-          {['Work', 'About', 'Contact', 'Résumé'].map(item => (
-            <a
-              key={item}
-              href={`#${item.toLowerCase()}`}
-              onClick={() => setOpen(false)}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 10,
-                padding: '14px 40px',
-                fontFamily: sans,
-                fontSize: 14,
-                color: INK,
-                textDecoration: 'none',
-                borderBottom: `1px solid ${RULE}`,
-              }}
-            >
-              <Cross muted /> {item}
-            </a>
-          ))}
+        <div style={{
+          maxWidth: 1000, margin: '8px auto 0', padding: 12, borderRadius: 24,
+          background: rust, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4,
+        }}>
+          {links}
+          {resumeLink}
         </div>
       )}
     </header>
@@ -401,7 +306,7 @@ const handleDeveloperClick = () => {
           style={{
             flex: 1,
             display: 'grid',
-            gridTemplateColumns: '1fr 430px 1fr',
+            gridTemplateColumns: 'minmax(0, 1fr) 400px minmax(0, 1fr)',
             gap: 0,
             alignItems: 'center',
 
@@ -420,7 +325,6 @@ const handleDeveloperClick = () => {
             
             style={{
               paddingRight: 44,
-              transform: 'translateX(-120px)',
               cursor: 'pointer',
               opacity: side === 'developer' ? 0.38 : 1,
               transition: `opacity ${ease}`,
@@ -458,7 +362,7 @@ const handleDeveloperClick = () => {
               style={{
                 fontFamily: serif,
                 fontWeight: 600,
-               fontSize: 'clamp(48px, 6vw, 78px)',
+               fontSize: 'clamp(40px, 4.2vw, 64px)',
                 letterSpacing: '-0.045em',
                 lineHeight: 0.92,
                 color: INK,
@@ -494,7 +398,7 @@ const handleDeveloperClick = () => {
                 display: 'flex',
                 alignItems: 'center',
                 gap: 8,
-                opacity: side === 'designer' ? 1 : 0.3,
+                opacity: side === 'designer' ? 1 : 0.75,
                 transition: 'opacity 300ms',
               }}
             >
@@ -577,7 +481,7 @@ const handleDeveloperClick = () => {
               style={{
                 fontFamily: serif,
                 fontWeight: 600,
-                fontSize: 'clamp(48px, 6vw, 78px)',
+                fontSize: 'clamp(40px, 4.2vw, 64px)',
                 letterSpacing: '-0.045em',
                 lineHeight: 0.92,
                 color: INK,
@@ -624,7 +528,7 @@ const handleDeveloperClick = () => {
                 display: 'flex',
                 alignItems: 'center',
                 gap: 8,
-                opacity: side === 'developer' ? 1 : 0.3,
+                opacity: side === 'developer' ? 1 : 0.75,
                 transition: 'opacity 300ms',
               }}
             >
@@ -1748,4 +1652,4 @@ export default function App() {
 
     </BrowserRouter>
   )
-} 
+}
