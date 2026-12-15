@@ -138,10 +138,12 @@ hoverImg: noirHover,
 
 
 // ─── HEADER ───────────────────────────────────────────────────────────────────
+
 function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const navigate = useNavigate()
+
   const resume = `${import.meta.env.BASE_URL}resume.pdf`
   const rust = '#A8432A'
   const cream = '#FFFAF4'
@@ -157,71 +159,136 @@ function Header() {
     setOpen(false)
     navigate('/')
     setTimeout(() => {
-      if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-      else window.scrollTo({ top: 0, behavior: 'smooth' })
+      if (id) {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
     }, 100)
   }
 
   const link = {
-    background: 'none', border: 'none', cursor: 'pointer', minHeight: 44,
-    padding: '0 16px', fontFamily: sans, fontSize: 15, color: cream,
+    background: 'none',
+    border: 'none',
+    cursor: 'pointer',
+    minHeight: 44,
+    padding: '0 16px',
+    fontFamily: sans,
+    fontSize: 15,
+    color: cream,
   }
+
   const button = {
-    background: INK, color: BG, borderRadius: 999, padding: '13px 22px',
-    fontFamily: sans, fontSize: 14, textDecoration: 'none',
+    background: INK,
+    color: BG,
+    borderRadius: 999,
+    padding: scrolled ? '10px 18px' : '13px 22px',
+    fontFamily: sans,
+    fontSize: 14,
+    textDecoration: 'none',
+    transition: 'all 400ms ease',
   }
+
   const links = ['Work', 'About', 'Contact'].map(item => (
-    <button key={item} style={link} onClick={() => go(item.toLowerCase())}>
+    <button
+      key={item}
+      style={link}
+      onClick={() => go(item.toLowerCase())}
+    >
       {item}
     </button>
   ))
+
   const resumeLink = (
-    <a href={resume} target="_blank" rel="noreferrer" style={button}>Résumé ↗</a>
+    <a href={resume} target="_blank" rel="noreferrer" style={button}>
+      Résumé ↗
+    </a>
   )
 
   return (
     <header
       style={{
-        position: 'sticky', top: 0, zIndex: 50,
-        // height fixed rakhi hai taaki scroll par page hile nahi
-        height: 96,
-        padding: scrolled ? '14px 20px' : '0px',
-        transition: 'padding 500ms ease',
+        position: 'sticky',
+        top: 0,
+        zIndex: 50,
+        height: scrolled ? 56 : 80,
+        padding: scrolled ? '8px 20px' : '0px',
+        boxSizing: 'border-box',
+        transition: 'height 450ms ease, padding 450ms ease',
         viewTransitionName: 'portfolio-header',
       }}
     >
-      <div style={{
-        maxWidth: scrolled ? 1000 : '100%',
-        height: scrolled ? 68 : 80,
-        margin: '0 auto',
-        padding: scrolled ? '0 10px 0 28px' : '0 40px',
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        background: rust,
-        borderRadius: scrolled ? 40 : 0,
-        boxShadow: scrolled ? '0 8px 24px rgba(37, 28, 20, 0.12)' : 'none',
-        transition: 'all 500ms cubic-bezier(0.4, 0, 0.2, 1)',
-      }}>
-        <button onClick={() => go()} style={{ ...link, padding: 0, fontFamily: serif, fontSize: 22 }}>
+      <div
+        style={{
+          maxWidth: scrolled ? 1000 : '100%',
+          height: scrolled ? 56 : 80,
+          margin: '0 auto',
+          padding: scrolled ? '0 10px 0 28px' : '0 40px',
+          boxSizing: 'border-box',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          background: rust,
+          borderRadius: scrolled ? 40 : 0,
+          boxShadow: scrolled
+            ? '0 8px 24px rgba(37, 28, 20, 0.12)'
+            : 'none',
+          transition: 'all 450ms cubic-bezier(0.4, 0, 0.2, 1)',
+        }}
+      >
+        <button
+          onClick={() => go()}
+          style={{
+            ...link,
+            padding: 0,
+            fontFamily: serif,
+            fontSize: scrolled ? 20 : 22,
+            transition: 'font-size 400ms ease',
+          }}
+        >
           Nandani.
         </button>
 
-        <nav className="site-desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+        <nav
+          className="site-desktop-nav"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 6,
+          }}
+        >
           {links}
         </nav>
 
-        <div className="site-desktop-nav">{resumeLink}</div>
+        <div className="site-desktop-nav">
+          {resumeLink}
+        </div>
 
-        <button className="site-menu-button" onClick={() => setOpen(!open)}
-          aria-label="Menu" aria-expanded={open} style={{ ...link, fontSize: 22 }}>
+        <button
+          className="site-menu-button"
+          onClick={() => setOpen(!open)}
+          aria-label="Menu"
+          aria-expanded={open}
+          style={{ ...link, fontSize: 22 }}
+        >
           {open ? '×' : '☰'}
         </button>
       </div>
 
       {open && (
-        <div style={{
-          maxWidth: 1000, margin: '8px auto 0', padding: 12, borderRadius: 24,
-          background: rust, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4,
-        }}>
+        <div
+          style={{
+            maxWidth: 1000,
+            margin: '8px auto 0',
+            padding: 12,
+            borderRadius: 24,
+            background: rust,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'flex-start',
+            gap: 4,
+          }}
+        >
           {links}
           {resumeLink}
         </div>
@@ -313,7 +380,7 @@ const handleDeveloperClick = () => {
             /* Hero content moved upward */
             paddingTop: 8,
             paddingBottom: 40,
-            transform: 'translateY(-40px)',
+            transform: 'translateY(0px)',
           }}
         >
           {/* ── LEFT: UI/UX Designer ── */}
@@ -393,27 +460,43 @@ const handleDeveloperClick = () => {
           
 
             {/* Hover cue */}
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 8,
-                opacity: side === 'designer' ? 1 : 0.75,
-                transition: 'opacity 300ms',
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: mono,
-                  fontSize: 10,
-                  color: ACCENT,
-                  letterSpacing: '0.14em',
-                  textTransform: 'uppercase',
-                }}
-              >
-                ← Explore
-              </span>
-            </div>
+                    <div
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            border: `1px solid ${side === 'designer' ? ACCENT : RULE}`,
+            background: BG,
+            transition: 'all 300ms ease',
+            width: 'fit-content',
+          }}
+        >
+          <span
+            style={{
+              fontFamily: mono,
+              fontSize: 10,
+              letterSpacing: '0.14em',
+              color: INK,
+              padding: '12px 16px',
+              textTransform: 'uppercase',
+            }}
+          >
+            Explore 
+          </span>
+
+          <span
+            style={{
+              width: 38,
+              height: 38,
+              display: 'grid',
+              placeItems: 'center',
+              background: ACCENT,
+              color: BG,
+              fontSize: 19,
+            }}
+          >
+            ↗
+          </span>
+        </div>
           </div>
 
           {/* ── CENTER: Split portrait ── */}
@@ -523,27 +606,43 @@ const handleDeveloperClick = () => {
            
 
             {/* Hover cue */}
-            <div
+                    <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              border: `1px solid ${side === 'designer' ? ACCENT : RULE}`,
+              background: BG,
+              transition: 'all 300ms ease',
+              width: 'fit-content',
+            }}
+          >
+            <span
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 8,
-                opacity: side === 'developer' ? 1 : 0.75,
-                transition: 'opacity 300ms',
+                fontFamily: mono,
+                fontSize: 10,
+                letterSpacing: '0.14em',
+                color: INK,
+                padding: '12px 16px',
+                textTransform: 'uppercase',
               }}
             >
-              <span
-                style={{
-                  fontFamily: mono,
-                  fontSize: 10,
-                  color: ACCENT,
-                  letterSpacing: '0.14em',
-                  textTransform: 'uppercase',
-                }}
-              >
-                Explore →
-              </span>
-            </div>
+              Explore 
+            </span>
+
+            <span
+              style={{
+                width: 38,
+                height: 38,
+                display: 'grid',
+                placeItems: 'center',
+                background: ACCENT,
+                color: BG,
+                fontSize: 19,
+              }}
+            >
+              ↗
+            </span>
+          </div>
           </div>
         </div>
 
@@ -1450,9 +1549,9 @@ function CTA() {
             }}
           >
             <a
-              href="mailto:hello@nandanisharma.co"
-              onMouseEnter={() => setHov(true)}
-              onMouseLeave={() => setHov(false)}
+        href="mailto:nandanisharma082005@gmail.com"
+        onMouseEnter={() => setHov(true)}
+        onMouseLeave={() => setHov(false)}
              
               style={{
                 display: 'inline-flex',
@@ -1473,14 +1572,21 @@ function CTA() {
             </a>
 
             <span
-              style={{
-                fontFamily: mono,
-                fontSize: 11,
-                color: INK3,
-                letterSpacing: '0.08em',
-              }}
+                    style={{
+          fontFamily: mono,
+          fontSize: 13,
+          fontWeight: 500,
+          color: INK,
+          letterSpacing: '0.04em',
+          textDecoration: 'none',
+          borderBottom: `1px solid ${ACCENT}`,
+          paddingBottom: 2,
+          transition: 'color 120ms',
+        }}
             >
-              hello@nandanisharma.co
+             
+              nandanisharma082005@gmail.com
+ 
             </span>
           </div>
 
@@ -1493,34 +1599,39 @@ function CTA() {
               flexWrap: 'wrap',
             }}
           >
-            {[
-              'Behance',
-              'LinkedIn',
-              'GitHub',
-              'Dribbble',
-            ].map(s => (
-              <a
-                key={s}
-                href="#"
-                style={{
-                  fontFamily: mono,
-                  fontSize: 10,
-                  letterSpacing: '0.12em',
-                  textTransform: 'uppercase',
-                  color: INK3,
-                  textDecoration: 'none',
-                  transition: 'color 120ms',
-                }}
-                onMouseEnter={e =>
-                  (e.currentTarget.style.color = INK)
-                }
-                onMouseLeave={e =>
-                  (e.currentTarget.style.color = INK3)
-                }
-              >
-                {s}
-              </a>
-            ))}
+           {[
+           
+            { label: 'LinkedIn', href: 'https://www.linkedin.com/in/APNA_USERNAME' },
+            { label: 'GitHub', href: 'https://github.com/APNA_USERNAME' },
+          ].map(s => (
+            <a
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                fontFamily: mono,
+                fontSize: 11,
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                color: INK2,
+                textDecoration: 'none',
+                paddingBottom: 2,
+                borderBottom: '1px solid transparent',
+                transition: 'color 120ms, border-color 120ms',
+              }}
+              onMouseEnter={e => {
+                e.currentTarget.style.color = ACCENT
+                e.currentTarget.style.borderColor = ACCENT
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.color = INK2
+                e.currentTarget.style.borderColor = 'transparent'
+              }}
+            >
+              {s.label}
+            </a>
+          ))}
           </div>
         </div>
       </div>

@@ -12,18 +12,19 @@ export default function SplitPortrait({ split }: SplitPortraitProps) {
   const transition = '500ms cubic-bezier(0.4, 0, 0.2, 1)'
 
   return (
+
 <div
- className="split-portrait"
- style={{
-  position: 'relative',
-  width: '100%',
-  maxWidth: 'none',
-  aspectRatio: '407 / 613',
-  margin: '0',
-  left: '50%',
-  transform: 'translate(-35%, 10px)',
-  filter: 'drop-shadow(0 22px 28px rgba(42, 31, 23, 0.14))',
-}}
+  className="split-portrait"
+  style={{
+    position: 'relative',
+    width: '112%',
+    maxWidth: 'none',
+    aspectRatio: '407 / 613',
+    margin: '0',
+    left: '40%',
+    transform: 'translate(-45%, 10px)',
+    filter: 'drop-shadow(0 22px 28px rgba(42, 31, 23, 0.14))',
+  }}
 >
       <div
         style={{
