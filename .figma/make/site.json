@@ -1,6 +1,9 @@
 {
   "title": "Nandani Sharma | UI/UX Designer & Developer",
   "description": "Portfolio of Nandani Sharma, UI/UX designer and frontend developer.",
+  "openGraph": {
+    "image": "https://nandani-ctrl-z.github.io/portfolio/preview.png"
+  },
   "robots": {
     "index": true
   },
