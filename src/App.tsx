@@ -7,7 +7,7 @@ import DeveloperPage from './pages/DeveloperPage'
 // @ts-ignore CreativePlayground is implemented as a JSX module.
 import CreativePlayground from './components/CreativePlayground'
 
-import KunwarikaCaseStudy from './pages/kunwarikaCaseStudy'
+import KunwarikaCaseStudy from './pages/KunwarikaCaseStudy'
 import SelectedProjects from '@/components/SelectedProjects'
 import CreativeCompanion from './components/CreativeCompanion'
 
