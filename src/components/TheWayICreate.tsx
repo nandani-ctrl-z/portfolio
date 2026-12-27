@@ -1,10 +1,10 @@
 
 import './TheWayICreate.css'
 import { useEffect, useRef } from 'react'
-import discoverProcessImage from '@/imports/discover-process.png'
-import defineProcessImage from '@/imports/define-process.png'
-import exploreProcessImage from '@/imports/explore-process.png'
-import createProcessImage from '@/imports/create-process.png'
+import discoverProcessImage from '@/imports/discover-process.webp'
+import defineProcessImage from '@/imports/define-process.webp'
+import exploreProcessImage from '@/imports/explore-process.webp'
+import createProcessImage from '@/imports/create-process.webp'
 
 const steps = [
   {
@@ -48,6 +48,7 @@ function DiscoverVisual() {
     <div className="discover-scene">
       <div className="discover-image-frame">
         <img
+          loading="lazy"
           src={discoverProcessImage}
           alt="Designer interviewing a user and discussing research observations"
         />
@@ -77,6 +78,7 @@ function DefineVisual() {
     <div className="define-scene">
       <div className="define-image-frame">
         <img
+          loading="lazy"
           src={defineProcessImage}
           alt="Research synthesis board with affinity mapping, journey map and interview notes"
         />
@@ -106,6 +108,7 @@ function ExploreVisual() {
     <div className="explore-scene">
       <div className="explore-image-frame">
         <img
+          loading="lazy"
           src={exploreProcessImage}
           alt="Interface concepts, wireframes and user-flow explorations across devices"
         />
@@ -133,6 +136,7 @@ function CreateVisual() {
     <div className="create-scene">
       <div className="create-image-frame">
         <img
+          loading="lazy"
           src={createProcessImage}
           alt="Polished high-fidelity fashion ecommerce interface"
         />

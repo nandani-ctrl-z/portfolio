@@ -4,18 +4,18 @@ import SplitPortrait from '@/components/SplitPortrait'
 import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom'
 import UIUXPage from './pages/UIUXpage'
 import DeveloperPage from './pages/DeveloperPage'
-import kunwarikaHome from './imports/project-images/kunwarika-home.png'
-import kunwarikaHover from './imports/project-images/kunwarika-hover.png'
-import noirHome from './imports/project-images/noir-home.png'
-import noirHover from './imports/project-images/noir-hover.png'
-import KunwarikaCaseStudy from './pages/KunwarikaCaseStudy'
+// @ts-ignore CreativePlayground is implemented as a JSX module.
+import CreativePlayground from './components/CreativePlayground'
+
+import KunwarikaCaseStudy from './pages/kunwarikaCaseStudy'
+import SelectedProjects from '@/components/SelectedProjects'
 import CreativeCompanion from './components/CreativeCompanion'
 
 // ─── Tokens ──────────────────────────────────────────────────────────────────
 const BG      = '#F4EFE8'
 const INK     = '#141210'
-const INK2    = '#7A736C'
-const INK3    = '#A8A09A'
+const INK2    = '#625A53'
+const INK3    = '#6F665E'
 const SURFACE = '#EDE8E0'
 const RULE    = '#D5CEC5'
 const ACCENT  = '#C85A3F'
@@ -89,7 +89,7 @@ function CoordLabel({
       <span
         style={{
           fontFamily: mono,
-          fontSize: 10,
+          fontSize: 12,
           letterSpacing: '0.18em',
           textTransform: 'uppercase',
           color: light ? INK3 : INK2,
@@ -102,39 +102,6 @@ function CoordLabel({
   )
 }
 
-// ─── Projects ─────────────────────────────────────────────────────────────────
-
-const PROJECTS = [
-  {
-    id: 'kunwarika',
-    index: '01',
-    name: 'Kunwarika',
-    tagline:
-      'A digital heritage experience celebrating the timeless elegance of Rajputi Poshak.',
-    sub: 'UI/UX Design · Branding · E-Commerce',
-    role: 'UI/UX Designer',
-    year: '2025',
-    tools: 'Figma · FigJam · React',
-    // Kunwarika
-img: kunwarikaHome,
-hoverImg: kunwarikaHover,
-
-  },
-  {
-    id: 'noir-oak',
-    index: '02',
-    name: 'NOIR & OAK',
-    tagline:
-      'A luxury fragrance and gifting experience crafted through thoughtful digital design.',
-    sub: 'UI/UX Design · E-Commerce · Visual Design',
-    role: 'UI/UX Designer',
-    year: '2026',
-    tools: 'Figma · UI Design',
-   // NOIR & OAK
-img: noirHome,
-hoverImg: noirHover,
-  },
-]
 
 
 // ─── HEADER ───────────────────────────────────────────────────────────────────
@@ -414,7 +381,7 @@ const handleDeveloperClick = () => {
               <span
                 style={{
                   fontFamily: mono,
-                  fontSize: 10,
+                  fontSize: 12,
                   color: INK3,
                   letterSpacing: '0.18em',
                   textTransform: 'uppercase',
@@ -473,7 +440,7 @@ const handleDeveloperClick = () => {
           <span
             style={{
               fontFamily: mono,
-              fontSize: 10,
+              fontSize: 12,
               letterSpacing: '0.14em',
               color: INK,
               padding: '12px 16px',
@@ -547,7 +514,7 @@ const handleDeveloperClick = () => {
               <span
                 style={{
                   fontFamily: mono,
-                  fontSize: 10,
+                  fontSize: 12,
                   color: INK3,
                   letterSpacing: '0.18em',
                   textTransform: 'uppercase',
@@ -619,7 +586,7 @@ const handleDeveloperClick = () => {
             <span
               style={{
                 fontFamily: mono,
-                fontSize: 10,
+                fontSize: 12,
                 letterSpacing: '0.14em',
                 color: INK,
                 padding: '12px 16px',
@@ -662,7 +629,7 @@ const handleDeveloperClick = () => {
           <span
             style={{
               fontFamily: mono,
-              fontSize: 11,
+              fontSize: 12,
               color: INK2,
               letterSpacing: '0.1em',
             }}
@@ -688,7 +655,7 @@ const handleDeveloperClick = () => {
               onMouseLeave={() => setWHov(false)}
               style={{
                 fontFamily: mono,
-                fontSize: 11,
+                fontSize: 12,
                 letterSpacing: '0.18em',
                 textTransform: 'uppercase',
                 textDecoration: 'none',
@@ -709,7 +676,7 @@ const handleDeveloperClick = () => {
               href="#contact"
               style={{
                 fontFamily: mono,
-                fontSize: 10,
+                fontSize: 12,
                 letterSpacing: '0.16em',
                 textTransform: 'uppercase',
                 textDecoration: 'none',
@@ -745,7 +712,7 @@ const handleDeveloperClick = () => {
             <span
               style={{
                 fontFamily: mono,
-                fontSize: 10,
+                fontSize: 12,
                 color: INK3,
                 letterSpacing: '0.16em',
                 textTransform: 'uppercase',
@@ -776,211 +743,8 @@ function DiagBreak() {
   )
 }
 
-// ─── SELECTED WORK ────────────────────────────────────────────────────────────
 
-function WorkSection() {
-  return (
-    <section
-      id="work"
-      style={{
-        paddingTop: 80,
-        paddingBottom: 96,
-      }}
-    >
-      <div
-        className="disciplines-inner"
-        style={{
-          maxWidth: 1280,
-          margin: '0 auto',
-          padding: '0 40px',
-        }}
-      >
-        <div
-          className="project-grid"
-          style={{
-            display: 'flex',
-            alignItems: 'flex-end',
-            justifyContent: 'space-between',
-            marginBottom: 52,
-            paddingBottom: 20,
-            borderBottom: `1px solid ${RULE}`,
-            gap: 16,
-          }}
-        >
-          <CoordLabel n="01" label="Selected Work" />
 
-          <span
-            style={{
-              fontFamily: mono,
-              fontSize: 10,
-              color: INK3,
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-            }}
-          >
-            2 Projects&thinsp;/&thinsp;2025–26
-          </span>
-        </div>
-
-        <div
-          className="disciplines-grid"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-            gap: 28,
-            alignItems: 'start',
-          }}
-        >
-          <SecondaryCard
-            project={PROJECTS[0]}
-            aspect="5/4"
-          />
-
-          <SecondaryCard
-            project={PROJECTS[1]}
-            aspect="5/4"
-          />
-        </div>
-      </div>
-    </section>
-  )
-}
-function SecondaryCard({
-  project: p,
-  aspect,
-}: {
-  project: typeof PROJECTS[0]
-  aspect: string
-}) {
-  const [hov, setHov] = useState(false)
-  const navigate = useNavigate()
-  const hasCaseStudy = p.id === 'kunwarika'
-  const openProject = () => {
-    if (hasCaseStudy) navigate('/case-study/kunwarika')
-  }
-
-  return (
-  <article
-  onClick={openProject}
-  onKeyDown={event => {
-    if (hasCaseStudy && (event.key === 'Enter' || event.key === ' ')) {
-      event.preventDefault()
-      openProject()
-    }
-  }}
-  tabIndex={hasCaseStudy ? 0 : undefined}
-  aria-label={hasCaseStudy ? `View ${p.name} case study` : undefined}
-  onMouseEnter={() => setHov(true)}
-  onMouseLeave={() => setHov(false)}
-     style={{
-  cursor: hasCaseStudy ? 'pointer' : 'default',
-  background: BG,
-  border: `1.5px solid ${hov ? ACCENT : '#C9BDB1'}`,
-  boxShadow: hov ? '0 18px 45px rgba(37, 28, 20, 0.09)' : '0 4px 18px rgba(37, 28, 20, 0.03)',
-  transform: hov ? 'translateY(-4px)' : 'translateY(0)',
-  transition: 'border-color 250ms ease, box-shadow 250ms ease, transform 250ms ease',
-}}
-    >
-      <div style={{
-        overflow: 'hidden',
-        aspectRatio: aspect,
-        background: SURFACE,
-      }}>
-       <div style={{ position: 'relative', width: '100%', height: '100%' }}>
- <img
-  src={
-    p.img.startsWith('/') && !p.img.startsWith(import.meta.env.BASE_URL)
-      ? import.meta.env.BASE_URL + p.img.slice(1)
-      : p.img
-  }
-  alt={p.name}
-  // style waisa hi rehne do
-    style={{
-      position: 'absolute',
-      inset: 0,
-      width: '100%',
-      height: '100%',
-      objectFit: 'cover',
-      display: 'block',
-      opacity: hov ? 0 : 1,
-      transition: 'opacity 400ms ease',
-    }}
-  />
-
-  <img
-    src={p.hoverImg}
-    alt={`${p.name} alternate view`}
-    style={{
-      position: 'absolute',
-      inset: 0,
-      width: '100%',
-      height: '100%',
-      objectFit: 'cover',
-      display: 'block',
-      opacity: hov ? 1 : 0,
-      transition: 'opacity 400ms ease',
-    }}
-  />
-</div>
-      </div>
-
-      <div style={{
-        padding: '22px 22px 20px',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 10,
-        borderTop: `1px solid ${hov ? INK : RULE}`,
-      }}>
-        <span style={{
-          fontFamily: mono,
-          fontSize: 10,
-          color: ACCENT,
-          fontWeight: 600,
-        }}>
-          {p.index} / {p.sub}
-        </span>
-
-        <h3 style={{
-          fontFamily: serif,
-          fontSize: 32,
-          fontWeight: 500,
-          color: INK,
-          margin: 0,
-        }}>
-          {p.name}
-        </h3>
-
-        <p style={{
-          fontFamily: sans,
-          fontSize: 14,
-          color: INK2,
-          lineHeight: 1.6,
-          margin: 0,
-        }}>
-          {p.tagline}
-        </p>
-
-        <div className="project-meta">
-          <span><b>Role</b>{p.role}</span>
-          <span><b>Year</b>{p.year}</span>
-          <span><b>Tools</b>{p.tools}</span>
-        </div>
-
-        <span style={{
-          fontFamily: mono,
-          fontSize: 10,
-          color: hasCaseStudy ? ACCENT : INK3,
-          fontWeight: 600,
-          letterSpacing: '0.12em',
-          textTransform: 'uppercase',
-          marginTop: 4,
-        }}>
-          {hasCaseStudy ? 'View case study →' : 'Case study coming soon'}
-        </span>
-      </div>
-    </article>
-  )
-}
 
 
 // ─── ABOUT SNAPSHOT ───────────────────────────────────────────────────────────
@@ -1077,7 +841,7 @@ function AboutSnapshot() {
               gap: 8,
               alignSelf: 'flex-start',
               fontFamily: mono,
-              fontSize: 10,
+              fontSize: 12,
               letterSpacing: '0.16em',
               textTransform: 'uppercase',
               color: INK,
@@ -1186,7 +950,7 @@ function Disciplines() {
               <span
                 style={{
                   fontFamily: mono,
-                  fontSize: 10,
+                  fontSize: 12,
                   color: INK3,
                   letterSpacing: '0.16em',
                   textTransform: 'uppercase',
@@ -1212,6 +976,14 @@ function Disciplines() {
               product.
             </p>
 
+            <p style={{ fontFamily: sans, fontSize: 15, lineHeight: 1.72, color: INK2, margin: '0 0 16px', maxWidth: 380 }}>
+              I'm Nandani — a BCA graduate and first-year MCA student building a practice at the intersection of design and frontend development. I research users, design in Figma, and write the React code that ships it.
+            </p>
+            <p style={{ fontFamily: sans, fontSize: 15, lineHeight: 1.7, color: INK2, margin: '0 0 22px', maxWidth: 380 }}>
+              My focus is building work that is both well-considered and well-executed — not just visually strong, but structurally sound when it reaches production.
+            </p>
+            <a href="#" style={{ display: 'inline-flex', alignSelf: 'flex-start', fontFamily: mono, fontSize: 12, letterSpacing: '0.12em', textTransform: 'uppercase', color: INK, textDecoration: 'none', borderBottom: `1px solid ${RULE}`, paddingBottom: 4, marginBottom: 24 }}>More about me →</a>
+
             <div
               style={{
                 display: 'flex',
@@ -1224,7 +996,7 @@ function Disciplines() {
               <span
                 style={{
                   fontFamily: mono,
-                  fontSize: 10,
+                  fontSize: 12,
                   color: INK3,
                   letterSpacing: '0.14em',
                   textTransform: 'uppercase',
@@ -1300,7 +1072,7 @@ function Disciplines() {
                     <span
                       style={{
                         fontFamily: mono,
-                        fontSize: 11,
+                        fontSize: 12,
                         color: INK3,
                         letterSpacing: '0.18em',
                         textTransform: 'uppercase',
@@ -1327,7 +1099,7 @@ function Disciplines() {
                   <span
                     style={{
                       fontFamily: mono,
-                      fontSize: 10,
+                      fontSize: 12,
                       color: INK3,
                       letterSpacing: '0.1em',
                       textTransform: 'uppercase',
@@ -1483,7 +1255,7 @@ function CTA() {
               <span
                 style={{
                   fontFamily: mono,
-                  fontSize: 10,
+                  fontSize: 12,
                   color: INK3,
                   letterSpacing: '0.18em',
                   textTransform: 'uppercase',
@@ -1505,7 +1277,7 @@ function CTA() {
               <span
                 style={{
                   fontFamily: mono,
-                  fontSize: 10,
+                  fontSize: 12,
                   color: INK3,
                   letterSpacing: '0.18em',
                   textTransform: 'uppercase',
@@ -1558,7 +1330,7 @@ function CTA() {
                 alignItems: 'center',
                 gap: 12,
                 fontFamily: mono,
-                fontSize: 11,
+                fontSize: 12,
                 letterSpacing: '0.18em',
                 textTransform: 'uppercase',
                 textDecoration: 'none',
@@ -1611,7 +1383,7 @@ function CTA() {
               rel="noopener noreferrer"
               style={{
                 fontFamily: mono,
-                fontSize: 11,
+                fontSize: 12,
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
                 color: INK2,
@@ -1683,7 +1455,7 @@ function Footer() {
         <span
           style={{
             fontFamily: mono,
-            fontSize: 10,
+            fontSize: 12,
             color: INK3,
             letterSpacing: '0.14em',
             textTransform: 'uppercase',
@@ -1695,7 +1467,7 @@ function Footer() {
         <span
           style={{
             fontFamily: mono,
-            fontSize: 10,
+            fontSize: 12,
             color: INK3,
             letterSpacing: '0.14em',
             textTransform: 'uppercase',
@@ -1731,8 +1503,8 @@ export default function App() {
         <Header />
         <Hero />
         <DiagBreak />
-        <WorkSection />
-        <AboutSnapshot />
+        <SelectedProjects />
+        <CreativePlayground />
         <Disciplines />
         <CTA />
         <Footer />
@@ -1754,7 +1526,9 @@ export default function App() {
   element={
     <div style={{ background: BG, minHeight: '100vh' }}>
       <Header />
+      
       <KunwarikaCaseStudy />
+      
       <Footer />
     </div>
   }

@@ -1,5 +1,5 @@
-
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
+import { useNavigate } from 'react-router-dom'
 import './SelectedProjects.css'
 
 import kunwarikaHome from '@/imports/project-images/kunwarika-home.png'
@@ -7,7 +7,25 @@ import kunwarikaHover from '@/imports/project-images/kunwarika-hover.png'
 import noirHome from '@/imports/project-images/noir-home.png'
 import noirHover from '@/imports/project-images/noir-hover.png'
 
-const projects = [
+import airMax from '@/imports/project-images/air-max.png'
+import dualsense from '@/imports/project-images/dualsense.webp'
+import norish from '@/imports/project-images/ch.webp'
+
+interface Project {
+  number: string
+  name: string
+  category: string
+  description?: string
+  role?: string
+  year: string
+  tools?: string
+  image: string
+  hoverImage?: string
+  linkText?: string
+  href?: string // jis project ka case study page ready hai, bas uska href rakho
+}
+
+const projects: Project[] = [
   {
     number: '01',
     name: 'Kunwarika',
@@ -20,6 +38,7 @@ const projects = [
     image: kunwarikaHome,
     hoverImage: kunwarikaHover,
     linkText: 'VIEW CASE STUDY',
+    href: '/case-study/kunwarika',
   },
   {
     number: '02',
@@ -33,15 +52,35 @@ const projects = [
     image: noirHome,
     hoverImage: noirHover,
     linkText: 'CASE STUDY COMING SOON',
+    // href baad mein: '/case-study/noir-oak'
   },
 ]
 
+const miniProjects: Project[] = [
+  { number: '03', name: 'Nike Air Max', category: 'UI/UX DESIGN · E-COMMERCE', year: '2026', image: airMax },
+  { number: '04', name: 'DualSense', category: 'UI/UX DESIGN · PRODUCT DESIGN', year: '2026', image: dualsense },
+  { number: '05', name: 'Norish', category: 'BRANDING · E-COMMERCE', year: '2026', image: norish },
+]
+
+// Paanchon projects ek hi stack mein
+const allProjects = [...projects, ...miniProjects]
+
 export default function SelectedProjects() {
-  const sectionRef = useRef<HTMLElement>(null)
+  const sectionRef = useRef<HTMLElement | null>(null)
+  const navigate = useNavigate()
+
+  // Card par click karne par case study page kholo (sirf jahan href hai)
+  const openProject = (href?: string) => {
+    if (!href) return
+    navigate(href)
+    window.scrollTo(0, 0) // naya page upar se khule
+  }
 
   useEffect(() => {
-    const cards = sectionRef.current?.querySelectorAll('.project-card')
-    if (!cards) return
+    const section = sectionRef.current
+    if (!section) return
+
+    const cards = section.querySelectorAll<HTMLElement>('.project-card')
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -61,107 +100,101 @@ export default function SelectedProjects() {
   }, [])
 
   return (
-    <section className="selected-projects" ref={sectionRef}>
-
-      {/* Section Heading */}
+    <section
+      id="work"
+      className="selected-projects"
+      ref={sectionRef}
+      style={{ scrollMarginTop: '90px' }}
+    >
+      {/* SECTION HEADING */}
       <div className="projects-heading">
-        <div>
-          <span className="projects-eyebrow">
-            02 / SELECTED WORK
-          </span>
-
+        <div className="projects-heading-main">
+          <span className="projects-eyebrow">01 / SELECTED WORK</span>
           <h2>
-            Selected <em>projects.</em>
+            Selected <em>Work.</em>
           </h2>
         </div>
-
-        <span className="projects-count">
-          A COLLECTION OF 02 PROJECTS ↗
-        </span>
+        <div className="projects-heading-side">
+          <span>DESIGNING WITH INTENTION.</span>
+          <span>2025 — 2026</span>
+        </div>
       </div>
 
-      {/* Project Grid */}
+      {/* ALL PROJECTS (stacking) */}
       <div className="projects-grid">
-        {projects.map((project) => (
-          <article className="project-card" key={project.number}>
-
-            {/* Project Image */}
+        {allProjects.map((project, i) => (
+          <article
+            className={`project-card project-card-${project.number}`}
+            key={project.number}
+            onClick={() => openProject(project.href)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') openProject(project.href)
+            }}
+            role={project.href ? 'link' : undefined}
+            tabIndex={project.href ? 0 : undefined}
+            aria-label={project.href ? `${project.name}: view case study` : undefined}
+            style={{ cursor: project.href ? 'pointer' : 'default', '--i': i } as CSSProperties}
+          >
             <div className="project-image-wrap">
-
-              <img
-                className="project-image primary-image"
-                src={project.image}
-                alt={`${project.name} homepage design`}
-              />
-
-              <img
-                className="project-image hover-image"
-                src={project.hoverImage}
-                alt={`${project.name} alternate design`}
-              />
-
-              <span className="project-image-number">
-                PROJECT / {project.number}
-              </span>
-
-              <span className="project-image-arrow">
-                ↗
-              </span>
-
+              <div className="project-image-reveal">
+                <img className="project-image primary-image" src={project.image} alt={`${project.name} project preview`} />
+                {project.hoverImage && (
+                  <img className="project-image hover-image" src={project.hoverImage} alt={`${project.name} alternate project preview`} />
+                )}
+              </div>
+              <span className="project-image-number">PROJECT / {project.number}</span>
+              <span className="project-image-arrow">↗</span>
+              <span className="project-image-caption">SELECTED WORK — {project.year}</span>
             </div>
 
             {/* Project Information */}
             <div className="project-info">
 
               <div className="project-category-row">
-                <span className="project-category">
-                  {project.number} / {project.category}
-                </span>
+                <span className="project-category">{project.category}</span>
+                <span className="project-index">{project.number}</span>
               </div>
 
               <h3>{project.name}</h3>
-
-              <p className="project-description">
-                {project.description}
-              </p>
+              {project.description && <p className="project-description">{project.description}</p>}
 
               {/* Project Details */}
               <div className="project-meta">
-
-                <div className="project-meta-item">
-                  <span className="meta-label">ROLE</span>
-                  <span className="meta-value">{project.role}</span>
-                </div>
-
+                {project.role && (
+                  <div className="project-meta-item">
+                    <span className="meta-label">ROLE</span>
+                    <span className="meta-value">{project.role}</span>
+                  </div>
+                )}
                 <div className="project-meta-item">
                   <span className="meta-label">YEAR</span>
                   <span className="meta-value">{project.year}</span>
                 </div>
-
-                <div className="project-meta-item">
-                  <span className="meta-label">TOOLS</span>
-                  <span className="meta-value">{project.tools}</span>
-                </div>
-
-              </div>
-
-              {/* Case Study Link */}
-              <div className="project-action">
-                <span className="project-action-text">
-                  {project.linkText}
-                </span>
-
-                {project.number === '01' && (
-                  <span className="project-action-arrow">↗</span>
+                {project.tools && (
+                  <div className="project-meta-item">
+                    <span className="meta-label">TOOLS</span>
+                    <span className="meta-value">{project.tools}</span>
+                  </div>
                 )}
               </div>
 
+              {project.linkText && (
+              <div className="project-action">
+                <span className="project-action-text">{project.linkText}</span>
+                <span className="project-action-arrow">↗</span>
+              </div>
+              )}
             </div>
 
           </article>
         ))}
       </div>
 
+      {/* SECTION FOOTER */}
+      <div className="projects-footer">
+        <span>THOUGHTFUL DESIGN. MEANINGFUL EXPERIENCES.</span>
+        <span>END OF SELECTED WORK ↘</span>
+      </div>
     </section>
   )
 }

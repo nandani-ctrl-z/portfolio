@@ -1,5 +1,5 @@
-import artisticPortrait from '@/imports/artistic.png'
-import naturalPortrait from '@/imports/natural.png'
+import artisticPortrait from '@/imports/artistic.webp'
+import naturalPortrait from '@/imports/natural.webp'
 
 type SplitPortraitProps = {
   split: number

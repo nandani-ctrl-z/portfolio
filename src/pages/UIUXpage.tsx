@@ -6,6 +6,8 @@ import FocusRing from '../components/FocusRing'
 import SelectedProjects from '../components/SelectedProjects'
 import TheWayICreate from '../components/TheWayICreate'
 
+
+
 export default function UIUXPage() {
   const navigate = useNavigate()
 
@@ -30,7 +32,7 @@ export default function UIUXPage() {
         color: '#141210',
         padding: '0px 6% 40px',
         fontFamily: 'Inter, sans-serif',
-        overflow: 'hidden',
+        overflowX: 'clip',  
       }}
     >
       <style>{`
@@ -507,14 +509,10 @@ export default function UIUXPage() {
 
   <span className="prototype-back-copy">
     <span className="prototype-back-title">
-      EXPLORE HOMEPAGE
+      HOMEPAGE
     </span>
-    <span className="prototype-back-subtitle">
-      Return to main portfolio
-    </span>
+    
   </span>
-
-  <span className="prototype-back-arrow">↗</span>
 </button>
 
         </div>
@@ -626,10 +624,12 @@ export default function UIUXPage() {
       {/* FOCUS RING */}
       <div className="designer-focus-wrap">
         <FocusRing />
+       
       </div>
-
+           
+          <SelectedProjects />
       <TheWayICreate />
-      <SelectedProjects />
+      
 
     </main>
   )
